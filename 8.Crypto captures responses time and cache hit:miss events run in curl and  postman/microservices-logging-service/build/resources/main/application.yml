@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: logging-service
+
+  data:
+    redis:
+      # 👇 Picks from environment variables if set, falls back to redis-local:6379
+      host: ${SPRING_DATA_REDIS_HOST:redis-local}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+server:
+  port: 9998
+
+# Optional — if you’re running a Spring Cloud sidecar or metrics proxy
+sidecar:
+  # 👇 Use the internal Docker network name instead of localhost
+  url: http://logging-service:8090/metrics
